@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Query Monitor Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <img src="logo_light_color.png" alt="Monkvision Logo" class="logo">
+        <div class="header-text">
+          <h1>Query Monitor Dashboard</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-label">Total Queries</div>
+        <div class="stat-value" id="totalQueries">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unique Users</div>
+        <div class="stat-value" id="uniqueUsers">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Date Range</div>
+        <div class="stat-value" id="dateRange">-</div>
+      </div>
+    </section>
+
+    <!-- Query Input Section -->
+    <section class="query-section">
+      <h2>Ask a Question</h2>
+
+      <div class="input-group">
+        <textarea
+          id="questionInput"
+          placeholder="e.g., show me queries from the last hour"
+          rows="3"
+        ></textarea>
+        <button id="submitBtn" class="btn btn-primary">Submit Question</button>
+      </div>
+
+      <!-- Suggestions -->
+    </section>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator hidden">
+      <div class="spinner"></div>
+      <p>Processing your question...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message hidden"></div>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section hidden">
+      <h2>Results</h2>
+
+      <!-- Generated SQL Toggle -->
+      <div class="sql-toggle">
+        <button id="sqlToggleBtn" class="btn btn-secondary" onclick="toggleSQL()">Show Generated SQL</button>
+        <div id="sqlDisplay" class="sql-display hidden">
+          <pre id="sqlCode"></pre>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="table-wrapper">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <!-- Headers populated dynamically -->
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-info">
+        <p id="resultsCount"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
