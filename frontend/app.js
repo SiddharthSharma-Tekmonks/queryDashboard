@@ -10,6 +10,11 @@ const resultsCount = document.getElementById('resultsCount');
 const sqlDisplay = document.getElementById('sqlDisplay');
 const sqlCode = document.getElementById('sqlCode');
 const sqlToggleBtn = document.getElementById('sqlToggleBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+
+// Current results storage
+let currentResults = [];
+let currentQuestion = '';
 
 // Event Listeners
 submitBtn.addEventListener('click', handleSubmit);
@@ -102,6 +107,9 @@ async function submitQuestion(question) {
  * Display results in table (dynamic columns)
  */
 function displayResults(results, sql, count) {
+  // Store current results for download
+  currentResults = results;
+
   // Display SQL
   sqlCode.textContent = sql;
 
@@ -244,4 +252,63 @@ function scrollToResults() {
  */
 function scrollToError() {
   errorMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/**
+ * Download results as CSV
+ */
+function downloadResults() {
+  if (currentResults.length === 0) {
+    showError('No results to download');
+    return;
+  }
+
+  const csv = convertToCSV(currentResults);
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
+  const filename = `query-results-${timestamp}.csv`;
+
+  downloadFile(csv, filename, 'text/csv');
+}
+
+/**
+ * Convert results array to CSV format
+ */
+function convertToCSV(results) {
+  if (results.length === 0) return '';
+
+  // Get all column names
+  const columns = [...new Set(results.flatMap(row => Object.keys(row)))];
+
+  // Create header row
+  const header = columns.map(col => `"${col}"`).join(',');
+
+  // Create data rows
+  const rows = results.map(row => {
+    return columns.map(col => {
+      const value = row[col];
+      if (value === null || value === undefined) {
+        return '';
+      }
+      // Escape quotes and wrap in quotes
+      const escaped = String(value).replace(/"/g, '""');
+      return `"${escaped}"`;
+    }).join(',');
+  });
+
+  return [header, ...rows].join('\n');
+}
+
+/**
+ * Trigger file download
+ */
+function downloadFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }

@@ -62,12 +62,14 @@
     <section id="resultsSection" class="results-section hidden">
       <h2>Results</h2>
 
-      <!-- Generated SQL Toggle -->
-      <div class="sql-toggle">
-        <button id="sqlToggleBtn" class="btn btn-secondary" onclick="toggleSQL()">Show Generated SQL</button>
-        <div id="sqlDisplay" class="sql-display hidden">
-          <pre id="sqlCode"></pre>
-        </div>
+      <!-- Actions Bar -->
+      <div class="results-actions">
+        <button id="downloadBtn" class="btn btn-secondary" onclick="downloadResults()">Download Results</button>
+      </div>
+
+      <!-- Generated SQL Display -->
+      <div id="sqlDisplay" class="sql-display hidden">
+        <pre id="sqlCode"></pre>
       </div>
 
       <!-- Results Table -->
